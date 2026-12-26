@@ -8,11 +8,11 @@ Grades 6–12; help learners distinguish observed evidence from inference, compa
 
 ## Flow
 
-1. Enter the lab after arriving at Wafer Fabrication (or use the direct review URL `/?mission=wafer-detective`).
-2. Select one of six numbered regions on an original schematic or using the equivalent list. Both reference and sample have an accessible observation description; additional fictional evidence is available as text.
-3. Classify each region: *Possible defect*, *Likely benign artifact*, or *Need more evidence*. The learner can revisit any decision; no timer, required audio or color-only signal.
-4. Submit only after six decisions. Evaluate against the synthetic answer key (one point per supported decision; not actual yield). Explain each decision and encourage retry without penalty.
-5. Explore the semiconductor technician career and choose an appropriate handoff report. The correct handoff awards a local skill-exploration badge regardless of inspection score; it is not certification, hiring eligibility or aptitude.
+1. Enter the lab after arriving at Wafer Fabrication (or use the direct review URL `/?mission=wafer-detective`). A guided briefing defines a wafer, why inspection matters, the trainee's role, three learning goals, and the fictional limits. Start or review the briefing at any point without losing progress.
+2. Select one of six numbered regions on an original schematic or using the equivalent list. Both reference and sample have accessible observation descriptions; all decisive fictional evidence is visible before choosing.
+3. Classify each region: *Possible defect*, *Likely expected or harmless*, or *Need more evidence*. Choose, then press **Check answer**. Immediately reveal the best-supported choice, first-attempt correctness, the case-specific reason for each of all three options, and a takeaway. A checked decision is locked for scoring; learners can revisit its feedback or freely retry the exercise. No countdown, required audio or color-only signal.
+4. Continue to the next region only when ready; after six checked decisions, review the first-attempt score and observations (not actual manufacturing yield).
+5. Explore the semiconductor technician career and choose an appropriate handoff report. Immediately explain each of the three handoff choices; retry is allowed. The correct handoff awards a local skill-exploration badge regardless of inspection score; it is not certification, hiring eligibility or aptitude.
 6. Retry changes three of six cases and randomizes their positions. Exit and reopen the lab to resume the current session; only completion and best score persist locally, not individual choices or identity.
 
 ## Research evidence and translation
@@ -37,6 +37,6 @@ All images are original programmatic schematics; no third-party interface, code,
 
 ## Validation before student/published use
 
-- Functional test on both 1280×800 and 390×844; verify classification, incomplete-report prevention, explanation, correct/incorrect handoff, retry variation, local badge, keyboard/touch, city integration and visual fit.
+- Functional test on both 1280×800 and 390×844; verify briefing, classification, immediate three-choice feedback, incomplete-report prevention, correct/incorrect handoff, retry variation, local badge, keyboard/touch, city integration and visual fit.
 - Technical mentor review: each synthetic case and explanation, terminology, ambiguity, career wording, fictional disclaimers.
 - Educator review: accessible text alternative, language level, cognitive load, and learning goal. Physical phone/Chromebook testing, screen reader review, and consented learner pilot remain unapproved.

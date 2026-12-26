@@ -17,11 +17,11 @@ Explore an optimistic fictional smart manufacturing community, try a meaningful 
 
 **Wafer Detective** — educational inspection toy, not real manufacturing procedure or a training credential. Within a fictional wearable health-sensor project, explore what a quality-focused team does when an illustrative wafer has potential visual irregularities.
 
-1. A mentor provides the goal in one or two lines: inspect candidate marks and protect a conceptual lot's quality.
-2. One tap highlights an outlined candidate location on a schematic wafer. Offer a magnifier or text hint. A non-color distinction and keyboard/focus list identify the location.
-3. Player classifies each candidate (possible defect / likely benign artifact / need more evidence) using a fictional scenario. Randomized scenario uses synthetic, mentor-reviewed examples; the exact real-world distinction is more complex.
-4. Submit; reveal explanations and count decisions supported by the fictional evidence. Display a simple conceptual quality outcome; never label it actual manufacturing yield. A wrong response leads to explanation and easy retry, not a stressful countdown.
-5. Debrief: what we observed, why it matters, related career (e.g. technician or quality engineer), one question about how the next team receives the result.
+1. A guided mission briefing defines a wafer, explains why inspection matters, identifies the player's trainee role and sets three learning goals.
+2. One tap highlights an outlined candidate location on a schematic wafer. The reference, sample, accessible observation and decisive additional evidence are visible. A non-color distinction and keyboard/focus list identify the location.
+3. Player classifies each candidate (possible defect / likely expected or harmless / need more evidence) using a fictional scenario. Randomized cases are synthetic and require mentor validation; the exact real-world distinction is more complex.
+4. Check each answer immediately; reveal first-attempt correctness, the best-supported choice, why all three alternatives do or do not fit the evidence, and a takeaway. Learners proceed when ready and can revisit checked feedback; after six checks, display an aggregate score (never actual manufacturing yield).
+5. Debrief: what we observed, why it matters, related career (e.g. technician or quality engineer), one question about how the next team receives the result, with immediate explanations of each possible answer and retry.
 6. Reward a local skill-exploration badge; no inference of hiring eligibility, certification, or aptitude.
 
 **Original story umbrella:** Proposed title *Sensor for Tomorrow*: one fictional wearable wellness-sensor project demonstrating handoffs across roles. This is not a reconstruction of any existing game, real product or official process. Product selection and story title are sponsor decisions. Roles, terms and career data require independent factual sourcing and mentor review.

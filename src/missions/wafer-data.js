@@ -1,8 +1,8 @@
 // Original synthetic examples for a fictional inspection exercise, not actual fab rules.
 export const CLASSIFICATIONS = Object.freeze([
-  { id:'defect', label:'Possible defect', detail:'Flag for qualified review.' },
-  { id:'benign', label:'Likely benign artifact', detail:'Evidence suggests an expected feature or image artifact.' },
-  { id:'more', label:'Need more evidence', detail:'Record the uncertainty and request another check.' }
+  { id:'defect', label:'Possible defect', detail:'An unexpected feature is worth flagging for review.' },
+  { id:'benign', label:'Likely expected or harmless', detail:'The evidence matches the design or suggests an image artifact.' },
+  { id:'more', label:'Need more evidence', detail:'The information is incomplete or unreliable.' }
 ]);
 export const CASES = Object.freeze([
   {id:'particle',kind:'particle',answer:'defect',title:'Unfamiliar speck',observation:'A small, irregular speck appears in the sample; the matching reference region has no speck.',hint:'The speck stays in the same location on a second simulated image.',explanation:'A persistent, unexpected feature is worth flagging. It could be contamination or another physical anomaly, but the image cannot establish its cause.'},
@@ -33,3 +33,20 @@ export const HANDOFF = Object.freeze([
  {id:'score',label:'Only my game score',feedback:'A score is not a technical report. The next team needs locations, observations and unresolved questions.',correct:false},
  {id:'cause',label:'A definite cause for every unusual image',feedback:'Do not turn a guess into a fact. Record observed evidence and flag unclear cases for follow-up.',correct:false}
 ]);
+
+// Each distractor explanation is scenario-specific. These are teaching judgments
+// for the supplied fictional evidence, not absolute manufacturing rules.
+const ALTERNATIVES=Object.freeze({
+ particle:{benign:'The reference has no speck and the repeat image shows it at the same location. We do not have evidence that it is an expected feature or a lighting artifact.',more:'A further check may identify the cause, but the persistent unexpected speck is already enough evidence to flag a possible issue.'},
+ scratch:{benign:'The reference does not contain the line. It crosses repeating features and persists in another image; there is no supporting evidence that it is expected.',more:'We still need qualified follow-up to determine the cause, but the visible, persistent mismatch is enough to flag a possible defect now.'},
+ bridge:{benign:'The reference depicts separate tracks, while the sample shows a connection. That disagreement is not an expected feature in this exercise.',more:'We cannot establish the electrical effect from a drawing, but the repeated connection is enough evidence to flag a possible pattern problem.'},
+ fiducial:{defect:'The cross agrees with the design reference and is identified as a planned mark. The supplied evidence does not show an unexpected feature.',more:'The reference and the design notes both explain this mark. The current evidence supports an expected feature; another check is not the best first classification here.'},
+ glare:{defect:'The bright area changes with the simulated lighting and the alternate image reveals the expected pattern. The evidence here does not point to a persistent physical mismatch.',more:'The alternate view supplies the missing information and supports a lighting artifact in this exercise. In practice, additional checks may still be appropriate.'},
+ repeat:{defect:'The notches repeat in exactly the locations shown in the reference. The supplied evidence does not indicate damage or an unexpected pattern.',more:'The repeated reference and sample patterns agree. No ambiguity about this particular notch is shown in this exercise.'},
+ blur:{defect:'The image is too blurry to identify an actual mismatch. Flag the uncertainty and obtain a clearer view before classifying it as a possible flaw.',benign:'A blurry image does not establish that the feature matches the design or is an imaging artifact. Calling it harmless would be a guess.'},
+ crop:{defect:'Part of the region is missing, so the image does not reveal enough to identify an unexpected feature.',benign:'The missing portion could contain an important difference. There is not enough evidence to call this region an expected feature.'},
+ shift:{defect:'The two images may not represent the same location. A difference caused by misalignment is not yet evidence of a physical flaw.',benign:'We cannot conclude the sample matches the reference while the location information is incomplete. First verify a valid comparison.'}
+});
+export function explainChoices(c){
+ return CLASSIFICATIONS.map(option=>({...option,correct:option.id===c.answer,explanation:option.id===c.answer?c.explanation:ALTERNATIVES[c.id][option.id]}));
+}
