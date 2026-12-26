@@ -1,17 +1,17 @@
 # Smart Manufacturing City — Volume 1: Chip City
 
-**Phase 1 visual prototype.** A completely original, browser-based 3D career-exploration game for a fictional semiconductor community. Built with Three.js and Vite as a fresh repository; no legacy Smartcities code or copied game assets.
+**V2 playable visual slice — awaiting sponsor review.** A completely original, browser-based 3D career-exploration game for a fictional semiconductor community. Built with Three.js and Vite as a fresh repository; no legacy Smartcities code or copied game assets.
 
-## Design review — implementation paused
+## Design review — approved visual slice
 
-Andrew's visual approval is required before any further gameplay/campus code is developed. The Phase 1 prototype remains unchanged.
+Andrew approved visual style, city layout, gameplay perspective and the next development phase on December 26, 2026. Only the Home → Academy → Wafer Fabrication visual slice is authorized; mission and public release gates remain pending.
 
 1. [Benchmark findings](research/findings.md) and [public evidence log](research/evidence/sources.md)
 2. [Proposed visual direction](design/visual-direction.md) and [original behavior specification](design/gameplay-specification.md)
 3. [Sponsor approval checklist](design/approval-checklist.md)
 4. [Research-led development playbook](docs/development-playbook.md)
 
-**Review gate:** Pending. The concept board is an art-direction proposal, not implemented gameplay or a promise of photoreal rendering.
+**Review gate:** V1 approved; V2 playable review pending. See [the V2 handoff](design/v2-review.md). The concept board is an art-direction proposal, not implemented gameplay or a promise of photoreal rendering.
 
 ## Getting started
 
@@ -26,7 +26,7 @@ Open the Vite address printed in your terminal. For a production static build, r
 
 - Start with the aerial city overview. Select a landmark to learn about it or ride there.
 - Start riding to follow the smart bikeway. Use the arrow buttons, keyboard arrows, or W/A/S/D to move along the path.
-- Take me there automatically rides to the next landmark. Use Map to return to the aerial view.
+- Take me there automatically rides to the next landmark. Stop riding or press Escape to cancel; open Destinations to choose any of the three stops. Use Map to return to the aerial view.
 - Zoom with +/−, scroll wheel or pinch.
 - Sound is off by default; the optional interface ping has no background music.
 
@@ -34,11 +34,13 @@ Open the Vite address printed in your terminal. For a production static build, r
 
 This release implements a compact original city with solar homes, neighborhood school, curved glass academy, shopping center, landscaped park, fabrication bay, robotics building, elevated animated transit, and a visible cyclist. The architecture is modeled procedurally from original geometry. This is a stylized, lightweight visual interpretation, not a photoreal recreation of the concept images.
 
-The first build is deliberately **not** a full game. Mission interiors, wafer inspection, Career Passport, the remaining standalone districts, curriculum, free-roaming, and production deployment are planned after visual approval. The academy and work destinations feature honest preview descriptions. The rider is constrained to the bikeway.
+This visual slice is deliberately **not** a full game. Mission interiors, wafer inspection, Career Passport, the remaining standalone districts, curriculum, free-roaming, and production deployment are planned only after their relevant additional approvals. The academy and work destinations feature honest preview descriptions. The rider is constrained to the bikeway.
 
 ## Code
 
-- `src/world.js` — original scene geometry, route, avatar, materials, landmarks and animations.
+- `public/assets/chip-city-hero.glb` — three original landmark models, generated offline from `scripts/create-hero-assets.py` (Blender).
+- `src/world.js` — original scene geometry, batched static meshes, route, avatar, materials, landmarks and animations.
+- `src/landscape.js` — original procedural surface textures and sky.
 - `src/landmarks.js` — data-driven navigation and landmark records.
 - `src/main.js` — camera, riding, selection, input and HUD interactions.
 - `src/style.css` — responsive, touch-first floating HUD.

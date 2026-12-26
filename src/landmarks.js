@@ -1,10 +1,7 @@
-// Shared landmark and destination data. Each location has a waypoint on the bike route.
+// Approved V2 visual slice: three active stops. Other buildings are context only.
 export const landmarks = [
- {id:'home',name:'Home',kind:'live',position:[-50,31],height:9,route:0,description:'Your solar-powered home base. Every great journey begins here.'},
- {id:'school',name:'Neighborhood School',kind:'learn',position:[-32,9],height:8,route:.22,description:'A place to discover science, technology and tomorrow’s careers.'},
- {id:'academy',name:'Smart Manufacturing Academy',kind:'learn',position:[-10,-11],height:14,route:.43,description:'Explore engineering and manufacturing through interactive courses. Mechanics — coming soon.'},
- {id:'mall',name:'Shopping Mall',kind:'play',position:[9,22],height:13,route:.55,description:'Discover the chips powering everyday products, from e-bikes to wearable health sensors.'},
- {id:'fab',name:'Wafer Fabrication',kind:'work',position:[34,-19],height:18,route:.78,description:'The first stop in the life of a chip. Explore how wafers become semiconductor devices. Wafer Detective — planned for the next phase.'},
- {id:'automation',name:'Robotics & Automation',kind:'work',position:[54,6],height:15,route:1,description:'Meet the automated systems that keep a semiconductor factory moving. Future mission district.'},
+ {id:'home',name:'Home',short:'Home',kind:'live',position:[-50,32],entry:[-50,25],height:6.7,routePoint:[-50,24],description:'Your solar-powered home and e-bike docking station. Begin your journey through the innovation neighborhood.'},
+ {id:'academy',name:'Smart Manufacturing Academy',short:'Academy',kind:'learn',position:[-9,-9],entry:[-9,1.4],height:12.3,routePoint:[-5,8],description:'Visit the curved-glass academy plaza. Future interactive engineering courses will be introduced after review.'},
+ {id:'fab',name:'Wafer Fabrication',short:'Wafer Fabrication',kind:'work',position:[34,-20],entry:[34,-8.7],height:14.4,routePoint:[34,-4],description:'Explore the exterior and public demonstration bay. Wafer Detective, the first proposed learning activity, is not yet available.'},
 ];
-export const routePoints = [[-50,24],[-42,23],[-30,24],[-22,18],[-14,10],[-3,8],[7,5],[18,2],[27,-6],[34,-8],[45,-7],[52,-5],[56,-4]];
+export const routePoints = [[-50,24],[-42,23],[-30,24],[-22,18],[-14,10],[-5,8],[7,7],[18,4],[25,-1],[34,-4]];

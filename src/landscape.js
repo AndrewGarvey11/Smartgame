@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+
+// Original, deterministic procedural surface maps. No imported images.
+let seed=44;
+const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+function canvas(size){const c=document.createElement('canvas');c.width=c.height=size;return c}
+function texture(c,repeatX=1,repeatY=1){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repeatX,repeatY);t.anisotropy=4;return t}
+export function grassMap(){const c=canvas(256),ctx=c.getContext('2d');ctx.fillStyle='#91ad78';ctx.fillRect(0,0,256,256);for(let i=0;i<4000;i++){const a=random(),x=random()*256,y=random()*256;ctx.fillStyle=a<.25?'rgba(58,100,51,.15)':a<.5?'rgba(235,236,174,.18)':'rgba(118,150,75,.13)';ctx.fillRect(x,y,1+random()*5,1+random()*4)}return texture(c,38,28)}
+export function pavementMap(){const c=canvas(128),ctx=c.getContext('2d');ctx.fillStyle='#d3d5cb';ctx.fillRect(0,0,128,128);for(let i=0;i<350;i++){ctx.fillStyle=random()>.5?'rgba(50,65,56,.055)':'rgba(255,255,249,.20)';ctx.fillRect(random()*128,random()*128,1+random()*3,1+random()*2)}return texture(c,6,6)}
+export function asphaltMap(){const c=canvas(128),ctx=c.getContext('2d');ctx.fillStyle='#3b7777';ctx.fillRect(0,0,128,128);for(let i=0;i<900;i++){ctx.fillStyle=random()>.5?'rgba(210,242,233,.045)':'rgba(25,40,40,.08)';ctx.fillRect(random()*128,random()*128,1+random()*2,1+random()*2)}return texture(c,1,1)}
+export function bicycleDecal(){const c=canvas(128),ctx=c.getContext('2d');ctx.strokeStyle='#e9f9ef';ctx.lineWidth=6;ctx.lineCap='round';ctx.lineJoin='round';for(let x of [31,100]){ctx.beginPath();ctx.arc(x,85,22,0,Math.PI*2);ctx.stroke()}ctx.beginPath();ctx.moveTo(31,85);ctx.lineTo(53,47);ctx.lineTo(76,85);ctx.lineTo(31,85);ctx.moveTo(53,47);ctx.lineTo(90,47);ctx.lineTo(76,85);ctx.moveTo(90,47);ctx.lineTo(100,85);ctx.moveTo(49,36);ctx.lineTo(61,36);ctx.moveTo(90,47);ctx.lineTo(84,34);ctx.lineTo(100,34);ctx.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1})}
+export function skyGradient(){const c=document.createElement('canvas');c.width=256;c.height=256;const ctx=c.getContext('2d'),g=ctx.createLinearGradient(0,0,0,256);g.addColorStop(0,'#81b5d9');g.addColorStop(.62,'#c7e4ec');g.addColorStop(1,'#e8eee2');ctx.fillStyle=g;ctx.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}

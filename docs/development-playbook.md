@@ -1,6 +1,6 @@
 # Research-led development playbook — all Smart Manufacturing City volumes
 
-**Version 1.0 · Draft adopted as process; new implementation blocked until sponsor approval.**
+**Version 1.0 · Adopted as process; V1 approval recorded on 26 December 2026. V2 playable slice only; subsequent implementation blocked until sponsor approval.**
 
 ## Operating model
 
