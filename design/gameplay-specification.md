@@ -1,6 +1,6 @@
 # Chip City — Original behavior specification (builder handoff)
 
-**Status: draft, not approved for implementation.** This specification is written from the sponsor's brief and the research synthesis, in our own design language. Builders read this and the approved visual standards rather than competitor materials.
+**Status: Wafer Detective development authorized on 26 December 2026; teaching and public release pending technical and educator review. Other missions remain drafts.** This specification is written from the sponsor's brief and the research synthesis, in our own design language. Builders read this and the approved visual standards rather than competitor materials.
 
 ## 1. Player promise
 

@@ -3,9 +3,12 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {buildWorld} from './world.js';
 import {skyGradient} from './landscape.js';
 import './style.css';
+import {mountWaferDetective} from './missions/wafer-detective.js';
 
 const $=id=>document.getElementById(id);
 const app=$('app'),canvas=$('world');
+const directMission=new URLSearchParams(location.search).get('mission')==='wafer-detective';
+const mission=mountWaferDetective({onClose:()=>{if(directMission){const url=new URL(location.href);url.searchParams.delete('mission');location.replace(url.href);return}$('enter-lab').focus();$('enter-lab').textContent=mission.completed()?'Revisit Wafer Detective':'Enter Wafer Detective';}});
 $('retry').onclick=()=>location.reload();
 async function initialize(){
  let renderer;
@@ -40,7 +43,7 @@ async function initialize(){
  function dismiss(){selected=null;updateUI()}
  function openMenu(){menuOpen=true;updateUI();$('stop-items').querySelector('button').focus()}
  function closeMenu(focus=true){menuOpen=false;updateUI();if(focus)$('stops').focus()}
- function select(l){ping();selected=l;const here=mode==='ride'&&Math.abs(progress-l.route)<.014;$('landmark-type').textContent=here?'YOU ARE HERE':({live:'LIVE',learn:'LEARN',work:'WORK'})[l.kind];$('landmark-name').textContent=l.name;$('landmark-description').textContent=l.description;$('ride-to').firstElementChild.textContent=here?'Continue ride':'Ride there';updateUI()}
+ function select(l){ping();selected=l;const here=mode==='ride'&&Math.abs(progress-l.route)<.014;$('enter-lab').classList.toggle('hidden',!(l.id==='fab'&&here));$('enter-lab').textContent=mission.completed()?'Revisit Wafer Detective':'Enter Wafer Detective';$('landmark-type').textContent=here?'YOU ARE HERE':({live:'LIVE',learn:'LEARN',work:'WORK'})[l.kind];$('landmark-name').textContent=l.name;$('landmark-description').textContent=l.description;$('ride-to').firstElementChild.textContent=here?'Continue ride':'Ride there';updateUI()}
  function nextDestination(){return world.landmarks.find(l=>l.route>progress+.035)||world.landmarks[0]}
  function stopRide(){clearTimeout(visitTimer);target=null;$('ride-label').textContent='SMART BIKEWAY';$('ride-target').textContent=arrived?arrived.name:'Explore Chip City';$('auto').firstElementChild.textContent='Take me there';updateUI()}
  function autoRide(l){clearTimeout(visitTimer);dismiss();menuOpen=false;arrived=null;if(mode!=='ride')setMode('ride');target=l;direction=l.route>=progress?1:-1;manual=0;$('ride-label').textContent='AUTO-RIDE';$('ride-target').textContent=l.name;$('auto').firstElementChild.textContent='Stop riding';updateUI();announce('Heading to '+l.short);ping()}
@@ -48,6 +51,7 @@ async function initialize(){
  $('map').onclick=()=>{stopRide();arrived=null;selected=null;menuOpen=false;setMode('map');ping()};
  $('stops').onclick=()=>menuOpen?closeMenu():openMenu();$('close-stops').onclick=()=>closeMenu();
  $('ride-to').onclick=()=>{if(selected){const here=mode==='ride'&&Math.abs(progress-selected.route)<.014;autoRide(here?nextDestination():selected)}};
+ $('enter-lab').onclick=()=>{manual=0;stopRide();mission.open()};
  $('close-destination').onclick=dismiss;$('auto').onclick=()=>target?stopRide():autoRide(nextDestination());
  function toggleSound(){muted=!muted;$('sound').setAttribute('aria-label',muted?'Sound off':'Sound on');$('sound').title=muted?'Sound off':'Sound on';$('sound').innerHTML=muted?'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6m0-6-5 6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a6 6 0 0 1 0 8m2-10a9 9 0 0 1 0 12"/></svg>';$('sound-state').textContent=muted?'Off':'On';$('list-sound').setAttribute('aria-pressed',String(!muted));ping()}
  $('sound').onclick=toggleSound;$('list-sound').onclick=toggleSound;
@@ -58,7 +62,7 @@ async function initialize(){
  function setManual(value){if(menuOpen||selected)return;if(mode==='map')setMode('ride');if(target)stopRide();arrived=null;manual=value;if(value)direction=value;updateUI()}
  for(const [id,v] of [['back',-1],['forward',1]]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);setManual(v);if(manual===v)progress=THREE.MathUtils.clamp(progress+v*.008,0,1)});b.addEventListener('pointerup',()=>manual=0);b.addEventListener('pointercancel',()=>manual=0);b.addEventListener('lostpointercapture',()=>manual=0);b.addEventListener('click',e=>{if(e.detail===0){setManual(v);progress=THREE.MathUtils.clamp(progress+v*.02,0,1);manual=0}})}
  const forwards=['ArrowUp','ArrowRight','w','d'],backwards=['ArrowDown','ArrowLeft','s','a'];
- window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(menuOpen){closeMenu();return}if(selected){dismiss();return}if(target){stopRide();return}setMode('map');return}if((forwards.includes(e.key)||backwards.includes(e.key))&&!menuOpen&&!selected){e.preventDefault();const v=forwards.includes(e.key)?1:-1;setManual(v);if(!e.repeat&&manual===v)progress=THREE.MathUtils.clamp(progress+v*.008,0,1)}});
+ window.addEventListener('keydown',e=>{if(mission.isOpen())return;if(e.key==='Escape'){if(menuOpen){closeMenu();return}if(selected){dismiss();return}if(target){stopRide();return}setMode('map');return}if((forwards.includes(e.key)||backwards.includes(e.key))&&!menuOpen&&!selected){e.preventDefault();const v=forwards.includes(e.key)?1:-1;setManual(v);if(!e.repeat&&manual===v)progress=THREE.MathUtils.clamp(progress+v*.008,0,1)}});
  window.addEventListener('keyup',e=>{if(forwards.includes(e.key)||backwards.includes(e.key))manual=0});window.addEventListener('blur',()=>manual=0);
  function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
  function updateMarkers(){
@@ -69,8 +73,8 @@ async function initialize(){
    b.style.left=x+'px';b.style.top=y+'px';b.style.display=show?'flex':'none';
   }
  }
- let last=performance.now(),tick=0,distTravelled=0,prevProgress=0;
- function frame(now){requestAnimationFrame(frame);const elapsed=Math.min((now-last)/1000,.35),dt=Math.min(elapsed,.22);last=now;tick+=dt;
+ let last=performance.now(),tick=0,distTravelled=0,prevProgress=0,lastRenderedState='';
+ function frame(now){requestAnimationFrame(frame);if(mission.isOpen()){last=now;lastRenderedState='';return}const elapsed=Math.min((now-last)/1000,.35),dt=Math.min(elapsed,.22);last=now;tick+=dt;
   if(manual)progress=THREE.MathUtils.clamp(progress+manual*dt*5.8/pathLength,0,1);
   if(target){const diff=target.route-progress,step=dt*9.8/pathLength;if(Math.abs(diff)<=step){const a=target;progress=a.route;arrived=a;stopRide();announce('Arrived at '+a.short);ping();visitTimer=setTimeout(()=>{if(mode==='ride'&&arrived===a&&!target)select(a)},600)}else{direction=Math.sign(diff);progress+=direction*step}}
   pos.copy(p(progress));tangent.copy(world.curve.getTangentAt(progress)).multiplyScalar(direction);
@@ -80,9 +84,12 @@ async function initialize(){
   if(mode==='map'){const portrait=innerWidth/innerHeight<.82,d=(portrait?1.44:1.04)/zoom;desiredFocus.set(-6,portrait?-4:-2,0);desiredCam.set((portrait?155:86)*d,(portrait?139:91)*d,(portrait?52:113)*d);const f=portrait?43:43;if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix()}}
   else{const d=1/zoom;desiredFocus.copy(pos).addScaledVector(tangent,3.25*d).add(new THREE.Vector3(0,1.9,0));desiredCam.copy(pos).addScaledVector(tangent,-7.9*d);desiredCam.y+=4.7*d;desiredCam.x+=tangent.z*.68*d;desiredCam.z-=tangent.x*.68*d;const f=mobile()?54:51;if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix()}}
   const k=reduced?1:1-Math.exp(-elapsed*6);camera.position.lerp(desiredCam,k);focus.lerp(desiredFocus,k);camera.lookAt(focus);camera.updateMatrixWorld();world.update(tick,reduced);updateMarkers();
-  $('route-progress').style.width=(progress*100)+'%';renderer.render(scene,camera)
+  $('route-progress').style.width=(progress*100)+'%';
+  // With reduced motion, idle scenes are static: skip redundant GPU draws but redraw on navigation, zoom or resize.
+  const renderState=[mode,progress,zoom,direction,arrived?.id,innerWidth,innerHeight,reduced].join('|');
+  if(!reduced||renderState!==lastRenderedState){renderer.render(scene,camera);lastRenderedState=renderState;}
  }
  $('loading').classList.add('hidden');updateUI();requestAnimationFrame(frame);
  window.__chipCity={get mode(){return mode},get progress(){return progress},get target(){return target?.id??null},get zoom(){return zoom},get arrived(){return arrived?.id??null},get metrics(){return {drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures}},get pathLength(){return pathLength}};
 }
-initialize().catch(error=>{console.error(error);$('loading').classList.add('hidden');$('fallback').classList.remove('hidden')})
+if(directMission){app.classList.add('hidden');mission.open()}else initialize().catch(error=>{console.error(error);$('loading').classList.add('hidden');$('fallback').classList.remove('hidden')})

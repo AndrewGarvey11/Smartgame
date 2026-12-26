@@ -1,6 +1,6 @@
 # Research-led development playbook — all Smart Manufacturing City volumes
 
-**Version 1.0 · Adopted as process; V1 approval recorded on 26 December 2026. V2 playable slice only; subsequent implementation blocked until sponsor approval.**
+**Version 1.0 · Adopted as process; V1 approval recorded on 26 December 2026. V2 visual slice delivered; sponsor explicitly authorized private development of Wafer Detective. Technical/educator approval and other mission expansion remain blocked.**
 
 ## Operating model
 

@@ -10,7 +10,6 @@ test('approved route, controls, destinations and arrival',async({page},testInfo)
  await expect(page.locator('#fallback')).toHaveClass(/hidden/);
  await expect.poll(()=>page.evaluate(()=>window.__chipCity?.mode)).toBe('map');
  await page.waitForTimeout(1000);
- await page.screenshot({path:'/tmp/v2-final-'+testInfo.project.name+'-map.png',timeout:30000});
  console.log(testInfo.project.name,'overview',await page.evaluate(()=>window.__chipCity.metrics));
  await activate('Start riding');
  await expect.poll(()=>page.evaluate(()=>window.__chipCity.mode)).toBe('ride');
@@ -36,8 +35,15 @@ test('approved route, controls, destinations and arrival',async({page},testInfo)
  await expect(page.locator('#landmark-name')).toHaveText('Wafer Fabrication',{timeout:15000});
  await expect(page.locator('#destination')).toBeVisible();
  await page.waitForTimeout(3000);
- await page.screenshot({path:'/tmp/v2-final-'+testInfo.project.name+'-fab.png',timeout:30000});
  console.log(testInfo.project.name,'arrival',await page.evaluate(()=>window.__chipCity.metrics));
+ await activate('Enter Wafer Detective');
+ await expect(page.getByRole('dialog',{name:'Wafer Detective'})).toBeVisible();
+ const paused=await page.evaluate(()=>window.__chipCity.progress);
+ await page.keyboard.press('ArrowLeft');
+ expect(await page.evaluate(()=>window.__chipCity.progress)).toBe(paused);
+ await activate('← Back to city');
+ await expect(page.getByRole('dialog',{name:'Wafer Detective'})).not.toBeVisible();
+ await expect(page.getByRole('button',{name:'Enter Wafer Detective'})).toBeVisible();
  await activate('City overview');
  await expect.poll(()=>page.evaluate(()=>window.__chipCity.mode)).toBe('map');
  expect(errors).toEqual([]);

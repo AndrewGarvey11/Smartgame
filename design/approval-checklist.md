@@ -1,7 +1,7 @@
 # Sponsor visual approval gate
 
-**Status: V1 APPROVED — Andrew Morrison; V2 PENDING**  
-**Effective 26 December 2026:** Andrew approved visual style (A), city layout (B), gameplay perspective (C) and the next development phase (D), with no further feedback. Authorizes only the Home → Academy → Wafer Fabrication playable visual slice. V2 and mission gate M1 remain pending.
+**Status: V1 APPROVED — Andrew Morrison; V2 formal review PENDING; M1 Wafer Detective development AUTHORIZED**  
+**Effective 26 December 2026:** Andrew approved visual style (A), city layout (B), gameplay perspective (C) and the next development phase (D), with no further feedback. Authorizes only the Home → Academy → Wafer Fabrication playable visual slice. Subsequently, the sponsor explicitly authorized Wafer Detective development. Formal V2 sign-off and M1 mentor/educator validation remain pending.
 
 ## Review decisions
 
@@ -11,7 +11,7 @@
 | B. Environment scale | Grounded compact city with distinct community buildings and one continuous bikeway | Approved 2026-12-26 |
 | C. Camera/control | Aerial overview, street-level trailing camera and accessible map/route controls | Approved 2026-12-26 |
 | D. Next build scope | One high-quality Home → Academy → fabrication route; expand only after playable review | Approved 2026-12-26 |
-| E. Learning scenario | A fictional wearable wellness-sensor project, first Wafer Detective mission only after campus approval | Pending |
+| E. Learning scenario | A fictional wearable wellness-sensor project, first Wafer Detective mission | Private development authorized; working story provisional; instruction/release pending |
 | F. Hackathon approach | Gold-standard D1 + D2–D6 student-owned modules; 20-minute classroom pilot, extendable | Pending |
 
 ## Gate V1: visual review (approved)
@@ -40,4 +40,4 @@ Technical reviewer validates the conceptual mission and career sources, scenario
 
 Sponsor approval received in chat on 26 December 2026: Visual style — Approved; City layout — Approved; Gameplay perspective — Approved; Next development phase — Approved; Feedback — None.
 
-Proceed with the V2 visual slice only. E–F, mission development, additional district expansion, external deployment, formal learner testing and public release remain unapproved. Review the actual playable slice before expanding.
+On 26 December 2026 the sponsor explicitly instructed “Develop wafer detective.” Record M1 private prototype development as authorized without claiming separate formal V2 visual sign-off or technical approval. Other missions, additional districts, external deployment, formal learner testing and public release remain unapproved. See [Wafer Detective specification](wafer-detective-spec.md).
