@@ -1,0 +1,29 @@
+name: Research or design question
+description: Study a single capability, document evidence, and propose an original design.
+title: "[Research] "
+labels: []
+body:
+  - type: input
+    id: question
+    attributes:
+      label: One focused question
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and source IDs
+      description: Label claims OBSERVED, INFERRED, or UNKNOWN and explain limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Original Chip City proposal
+      description: General behavior, not a copy of an existing product, UI, assets, or code.
+  - type: input
+    id: gate
+    attributes:
+      label: Approval gate and reviewer
+    validations:
+      required: true

@@ -2,6 +2,17 @@
 
 **Phase 1 visual prototype.** A completely original, browser-based 3D career-exploration game for a fictional semiconductor community. Built with Three.js and Vite as a fresh repository; no legacy Smartcities code or copied game assets.
 
+## Design review — implementation paused
+
+Andrew's visual approval is required before any further gameplay/campus code is developed. The Phase 1 prototype remains unchanged.
+
+1. [Benchmark findings](research/findings.md) and [public evidence log](research/evidence/sources.md)
+2. [Proposed visual direction](design/visual-direction.md) and [original behavior specification](design/gameplay-specification.md)
+3. [Sponsor approval checklist](design/approval-checklist.md)
+4. [Research-led development playbook](docs/development-playbook.md)
+
+**Review gate:** Pending. The concept board is an art-direction proposal, not implemented gameplay or a promise of photoreal rendering.
+
 ## Getting started
 
 ```sh
